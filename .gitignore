@@ -1,0 +1,14 @@
+.local/
+.demo-local/
+reports/
+**/bin/
+**/obj/
+**/target/
+**/node_modules/
+**/.vs/
+**/.idea/
+**/*.user
+**/*.suo
+.env
+.env.*
+!.env.example

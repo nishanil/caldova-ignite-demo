@@ -88,6 +88,4 @@ in `repos.example.jsonc`; never pass JSONC to the CLI.
 These are intentionally outdated educational samples, **not production-ready**.
 Use synthetic data, loopback access and disposable local volumes only. The
 additional ten apps intentionally retain legacy design/dependency issues; do not
-deploy them or connect them to real systems. Removing credential defaults does
-not make the samples secure. Local secret scanning is not a comprehensive
-security assessment; optional advisory/LLM checks are not GHAS.
+deploy them or connect them to real systems.

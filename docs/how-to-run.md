@@ -39,7 +39,6 @@ After **fresh initialization**, run:
 .\scripts\Test-HomeJourney.ps1 -HandoffSecret $env:CALDOVA_HANDOFF_SECRET
 .\scripts\Test-AutoJourney.ps1
 .\scripts\Start-AssetManagerDatabase.ps1
-.\scripts\Test-PostgresDdl.ps1
 ```
 
 Home journey submits a claim and verifies customer search/review/submission,
@@ -49,9 +48,8 @@ Run Auto journey after Home journey: it verifies both persona logins, actual
 Auto-to-Home signed handoffs, Auto submission/photo retrieval and approval.
 Database initialization executes Auto and Oracle `validate.sql` and
 `test-submit-claim.sql`, then resets synthetic claims.
-The [PostgreSQL guide](../demos/pgsql/README.md) separates this optional DDL
-contract coverage from Modernize CLI application-code migration and actual
-Oracle row migration. DDL tests do not exercise Home's Java JDBC paths.
+The [PostgreSQL guide](../demos/pgsql/README.md) covers Modernize CLI application
+assessment, conversion and real JDBC validation in disposable containers.
 
 For the existing Java repository integration test against the same disposable
 Oracle fixture (adds a synthetic claim), run before resetting or shutting down:
@@ -117,7 +115,6 @@ credentials to troubleshoot an existing initialized volume.
 | SQL Server | `caldova-ignite-auto-sql` | 11434 |
 | Oracle XE | `caldova-ignite-home-oracle` | 11522 |
 | Home web | `caldova-ignite-home-web` | 18091 |
-| PostgreSQL contracts | `caldova-ignite-pgsql`, removed after test | none |
 
 Docker must report `linux` for `docker info --format '{{.OSType}}'`. Start
 Docker Desktop normally if its engine pipe is missing. SQL Server plus Oracle

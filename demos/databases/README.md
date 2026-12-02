@@ -62,5 +62,4 @@ For a live Oracle assessment/export,
 use a supported Oracle account and official tools locally, review scope and
 permissions, and keep auth/exports ignored. Do not invent a SQL auth JSON schema
 for Oracle or pass SQL Server's config to it.
-Prepared PostgreSQL DDL coverage and actual row migration are separate from
-application-code conversion; the linked guide distinguishes all three.
+Application-code conversion does not migrate database servers or customer rows.

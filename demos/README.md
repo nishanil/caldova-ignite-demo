@@ -6,7 +6,7 @@ reviewed; read access to both is needed.
 
 | Demo | Say/show | Prompt |
 |---|---|---|
-| [Portfolio assessment](assessment/README.md) | Thirteen apps, one prioritized estate | `Assess modernization readiness and rank the next actions.` |
+| [Portfolio assessment](assessment/README.md) | Thirteen apps, one prioritized estate | `Assess modernization readiness.` |
 | [Database assessment](databases/README.md) | Source-matched catalog readiness, not guessed sizing | `Assess this application's SQL migration readiness using its scoped local config.` |
 | [Oracle to PostgreSQL](pgsql/README.md) | DDL, fixture, procedure contracts | `Convert this Oracle schema and package to PostgreSQL 16 with executable parity tests.` |
 | [Rulebooks and plan](rulebooks/README.md) | Source standards -> central rulebook -> compliant plan | `Plan Asset Manager for App Service Managed Instance and SQL Hyperscale under the central rulebook.` |

@@ -2,8 +2,8 @@
 
 The centrally maintained repository is
 [nishanil/caldova-modernize-rulebook](https://github.com/nishanil/caldova-modernize-rulebook).
-It remains **private** pending owner review. Presenters need read access; creating
-or pushing rulebooks additionally needs write permission. Do not change visibility.
+It is public for read access. Creating or pushing rulebooks requires write
+permission to the destination repository.
 The root `.github\modernize\config.json` uses only `portfolio_url` for this repo.
 
 ## 1. Show source and generated rules together
@@ -11,17 +11,17 @@ The root `.github\modernize\config.json` uses only `portfolio_url` for this repo
 The central repo intentionally contains both
 `source\caldova-modernization-standards.md` (human-authored source) and `rulebook`
 (generated charter, policies and targets). Keep both. To demonstrate regeneration,
-use a disposable **private** policy fork you control, not the shared central repo:
+use a disposable policy repository you control, not the shared central repo:
 
 ```powershell
 gh repo clone nishanil/caldova-modernize-rulebook .local\policy
-# Review source first; run only when authorized to replace rules in YOUR fork.
-modernize rulebook create "Turn these standards into actionable modernization rules." --file-path .\.local\policy\source\caldova-modernization-standards.md --push-git-url https://github.com/YOUR-OWNER/YOUR-PRIVATE-RULEBOOK-FORK
+# Review source first; run only when authorized to replace rules in YOUR repository.
+modernize rulebook create "Turn these standards into actionable modernization rules." --file-path .\.local\policy\source\caldova-modernization-standards.md --push-git-url https://github.com/YOUR-OWNER/YOUR-RULEBOOK-REPOSITORY
 ```
 
 Those are official CLI arguments (`modernize rulebook create --help`). Do not
-execute this merely to rehearse the read-only walkthrough. To use your fork for
-planning, set `portfolio_url` to its real private URL in the disposable demo copy.
+execute this merely to rehearse the read-only walkthrough. To use your repository
+for planning, set `portfolio_url` to its real URL in the disposable demo copy.
 No flags or environment variables are needed to enable central rulebooks.
 
 ## 2. Plan in a disposable copy

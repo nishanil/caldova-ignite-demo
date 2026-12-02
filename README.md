@@ -11,10 +11,8 @@ Original samples by PC (puicchan):
 [Home](https://github.com/puicchan/Caldova-Home), and
 [orchestration](https://github.com/puicchan/CaldovaInsurance).
 
-**Private pending review.** This repository and the
-[central rulebooks](https://github.com/nishanil/caldova-modernize-rulebook)
-remain private. Presenters need read access to both; do not make either public
-without owner and licensing review.
+The demo uses the public
+[central rulebooks](https://github.com/nishanil/caldova-modernize-rulebook).
 
 ## Prerequisites
 

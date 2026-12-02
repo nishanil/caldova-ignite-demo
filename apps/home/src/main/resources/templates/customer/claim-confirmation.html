@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Claim submitted</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header><span class="brand">Caldova Home Claims</span><a th:href="${caldovaPortalUrl}">Product Center</a></header>
+<main>
+  <section class="card">
+    <h1 class="success">Claim submitted</h1>
+    <p>Your home claim number is <strong th:text="${claimNumber}"></strong>.</p>
+    <p>Status: <span th:text="${claimStatus}"></span></p>
+    <div class="actions">
+      <a class="button" th:href="${caldovaPortalUrl}">Return to Caldova Insurance</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

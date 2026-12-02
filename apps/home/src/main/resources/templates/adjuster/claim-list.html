@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Adjuster queue</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header>
+  <span class="brand">Caldova Home Adjuster</span>
+  <div class="header-actions">
+    <a th:href="${caldovaPortalUrl}">Product Center</a>
+    <form method="post" action="/logout">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <button class="secondary" type="submit">Sign out</button>
+    </form>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h1>Home claim queue</h1>
+    <nav class="status-tabs" aria-label="Claim status">
+      <a th:classappend="${selectedStatus == 'Submitted'} ? 'active'" th:href="@{/adjuster/claims(status='Submitted')}" th:text="|Submitted (${submittedCount})|"></a>
+      <a th:classappend="${selectedStatus == 'In Review'} ? 'active'" th:href="@{/adjuster/claims(status='In Review')}" th:text="|In Review (${inReviewCount})|"></a>
+      <a th:classappend="${selectedStatus == 'Approved'} ? 'active'" th:href="@{/adjuster/claims(status='Approved')}" th:text="|Approved (${approvedCount})|"></a>
+    </nav>
+    <p th:if="${#lists.isEmpty(claims)}" th:text="|There are no ${selectedStatus.toLowerCase()} home claims.|"></p>
+    <table th:unless="${#lists.isEmpty(claims)}">
+      <thead>
+      <tr><th>Claim</th><th>Policy</th><th>Incident</th><th>Areas</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+      <tr th:each="claim : ${claims}">
+        <td><a th:href="@{/adjuster/claims/{number}(number=${claim.claimNumber})}" th:text="${claim.claimNumber}"></a></td>
+        <td th:text="${claim.policyNumber}"></td>
+        <td th:text="${claim.incidentDate}"></td>
+        <td th:text="${claim.damagedAreas}"></td>
+        <td><span class="status-badge" th:text="${claim.claimStatus}"></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

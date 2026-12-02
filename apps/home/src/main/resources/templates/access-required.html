@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Access required</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header><span class="brand">Caldova Home</span></header>
+<main>
+  <section class="card">
+    <h1>Return to Caldova Insurance</h1>
+    <p>Caldova Home must be opened from the shared Caldova product selector.</p>
+    <p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+  </section>
+</main>
+</body>
+</html>

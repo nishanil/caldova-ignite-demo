@@ -1,0 +1,29 @@
+{
+  "repos": [
+    { "name": "Caldova-AssetManager", "path": "./apps/asset-manager" },
+    { "name": "Caldova-Auto", "path": "./apps/auto" },
+    { "name": "Caldova-Home", "path": "./apps/home" },
+    { "name": "Caldova-PremiumBilling", "path": "./apps/premium-billing" },
+    { "name": "Caldova-PolicyRenewals", "path": "./apps/policy-renewals" },
+    { "name": "Caldova-AgentCommissions", "path": "./apps/agent-commissions" },
+    { "name": "Caldova-ClaimsTriage", "path": "./apps/claims-triage" },
+    { "name": "Caldova-DocumentDispatch", "path": "./apps/document-dispatch" },
+    { "name": "Caldova-RiskScoring", "path": "./apps/risk-scoring" },
+    { "name": "Caldova-FraudScreening", "path": "./apps/fraud-screening" },
+    { "name": "Caldova-RepairNetwork", "path": "./apps/repair-network" },
+    { "name": "Caldova-ClaimsNotifications", "path": "./apps/claims-notifications" },
+    { "name": "Caldova-LossAnalytics", "path": "./apps/loss-analytics" }
+  ],
+  "apps": [{
+    "identifier": "caldova-ignite-demo",
+    "description": "Thirteen legacy applications; no modernization applied.",
+    "repos": [
+      "Caldova-AssetManager", "Caldova-Auto", "Caldova-Home",
+      "Caldova-PremiumBilling", "Caldova-PolicyRenewals", "Caldova-AgentCommissions",
+      "Caldova-ClaimsTriage", "Caldova-DocumentDispatch", "Caldova-RiskScoring",
+      "Caldova-FraudScreening", "Caldova-RepairNetwork", "Caldova-ClaimsNotifications",
+      "Caldova-LossAnalytics"
+    ],
+    "output": { "type": "local", "path": "./reports/portfolio" }
+  }]
+}

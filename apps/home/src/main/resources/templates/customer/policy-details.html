@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Policy details</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header><span class="brand">Caldova Home Claims</span><a th:href="${caldovaPortalUrl}">Product Center</a></header>
+<main>
+  <section class="card">
+    <h1>Policy details</h1>
+    <dl class="details">
+      <dt>Policy number</dt><dd th:text="${policy.policyNumber}"></dd>
+      <dt>Policyholder</dt><dd th:text="${policy.customerName}"></dd>
+      <dt>Status</dt><dd th:text="${policy.policyStatus}"></dd>
+      <dt>Coverage</dt>
+      <dd><span th:text="${policy.coverageStartDate}"></span> to <span th:text="${policy.coverageEndDate}"></span></dd>
+      <dt>Property</dt><dd th:text="${policy.propertyType}"></dd>
+      <dt>Address</dt><dd th:text="${policy.address}"></dd>
+    </dl>
+    <div class="actions">
+      <a class="button" th:href="@{/customer/claims/new(policyNumber=${policy.policyNumber})}">Start a claim</a>
+      <a class="button secondary" href="/customer/policies">Back</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

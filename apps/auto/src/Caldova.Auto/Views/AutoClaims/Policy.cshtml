@@ -1,0 +1,75 @@
+@model Caldova.Auto.Models.PolicySearchViewModel
+@{
+    ViewBag.Title = "Auto Policy Lookup";
+    var myClaims = (IList<Caldova.Auto.Models.AutoClaimSummary>)ViewBag.MyClaims;
+}
+<h1 class="page-title">Auto Policy Lookup</h1>
+<div class="panel">
+    <h2 class="panel-title">My Claims</h2>
+    <div class="panel-body">
+        @if (myClaims.Count == 0)
+        {
+            <p>No Auto claims have been submitted.</p>
+        }
+        else
+        {
+            <table class="data-grid">
+                <thead><tr><th>Claim Number</th><th>Incident Date</th><th>Status</th></tr></thead>
+                <tbody>
+                @foreach (var claim in myClaims)
+                {
+                    <tr>
+                        <td>@claim.ClaimNumber</td>
+                        <td>@claim.IncidentDate.ToString("MM/dd/yyyy")</td>
+                        <td><span class="status-badge">@claim.ClaimStatus</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+<div class="panel">
+    <h2 class="panel-title">Policy Search</h2>
+    <div class="panel-body">
+        @if (TempData["SubmissionError"] != null)
+        {
+            <p class="error">@TempData["SubmissionError"]</p>
+        }
+        @if (Model.NotFound)
+        {
+            <p class="error">No Auto policy was found for this customer and policy number.</p>
+        }
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-row">
+                @Html.LabelFor(model => model.PolicyNumber)
+                @Html.TextBoxFor(model => model.PolicyNumber, new { autocomplete = "off" })
+            </div>
+            @Html.ValidationMessageFor(model => model.PolicyNumber)
+            <div class="actions" style="margin-left: 175px;">
+                <button type="submit">Search Policy</button>
+            </div>
+        }
+    </div>
+</div>
+@if (Model.Policy != null)
+{
+    <div class="panel">
+        <h2 class="panel-title">Policy and Vehicle Record</h2>
+        <div class="panel-body">
+            <dl class="record">
+                <dt>Policy Number</dt><dd>@Model.Policy.PolicyNumber</dd>
+                <dt>Named Insured</dt><dd>@Model.Policy.CustomerName</dd>
+                <dt>Policy Status</dt><dd>@Model.Policy.PolicyStatus</dd>
+                <dt>Coverage Effective</dt><dd>@Model.Policy.CoverageStartDate.ToString("MM/dd/yyyy") - @Model.Policy.CoverageEndDate.ToString("MM/dd/yyyy")</dd>
+                <dt>Insured Vehicle</dt><dd>@Model.Policy.VehicleYear @Model.Policy.Make @Model.Policy.Model</dd>
+                <dt>VIN</dt><dd>@Model.Policy.Vin</dd>
+            </dl>
+            <div class="actions">
+                <a class="button" href="@Url.Action("New", new { policyNumber = Model.Policy.PolicyNumber })">Initiate Auto Claim</a>
+            </div>
+        </div>
+    </div>
+}

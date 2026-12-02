@@ -1,0 +1,21 @@
+@{
+    ViewBag.Title = "Product Center";
+}
+<h1 class="page-title">Insurance Product Center</h1>
+<p>Select the business area you need to access. Product systems maintain separate policy and claim records.</p>
+@using (Html.BeginForm("SelectProduct", "Portal", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="product-options">
+        <section class="product-option">
+            <h2>Caldova Auto</h2>
+            <p>Auto policy lookup, vehicle damage reporting, and auto claim review.</p>
+            <button type="submit" name="product" value="auto">Open Auto Services</button>
+        </section>
+        <section class="product-option">
+            <h2>Caldova Home</h2>
+            <p>Property policy lookup, home damage reporting, and property claim review.</p>
+            <button type="submit" name="product" value="home">Open Home Services</button>
+        </section>
+    </div>
+}

@@ -1,0 +1,51 @@
+@model Caldova.Auto.Models.LoginViewModel
+@{
+    ViewBag.Title = "Secure Sign In";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caldova Auto Services - Sign In</title>
+    <link href="@Url.Content("~/Content/auto-legacy.css")" rel="stylesheet" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="corporate-header">
+            <div>
+                <div class="wordmark">CALDOVA</div>
+                <div class="division">INSURANCE CUSTOMER ACCESS</div>
+            </div>
+        </header>
+        <main class="content-pane" style="min-height: 420px;">
+            <h1 class="page-title">Secure Account Sign In</h1>
+            <div class="panel" style="width: 620px; margin: 55px auto;">
+                <h2 class="panel-title">Enter Demo Credentials</h2>
+                <div class="panel-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        <div class="form-row">
+                            @Html.LabelFor(model => model.Username)
+                            @Html.TextBoxFor(model => model.Username, new { autocomplete = "username" })
+                        </div>
+                        @Html.ValidationMessageFor(model => model.Username)
+                        <div class="form-row">
+                            @Html.LabelFor(model => model.Password)
+                            @Html.PasswordFor(model => model.Password, new { autocomplete = "current-password" })
+                        </div>
+                        @Html.ValidationMessageFor(model => model.Password)
+                        <div class="actions" style="margin-left: 175px;">
+                            <button type="submit">Sign In</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </main>
+        <footer>Caldova Insurance Company &bull; Authorized access only</footer>
+    </div>
+</body>
+</html>

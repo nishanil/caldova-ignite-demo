@@ -1,0 +1,53 @@
+@model Caldova.Auto.Models.AutoClaimForm
+@{
+    ViewBag.Title = "New Auto Claim";
+    var policy = (Caldova.Auto.Models.AutoPolicy)ViewBag.Policy;
+}
+<h1 class="page-title">Initiate Auto Physical Damage Claim</h1>
+<div class="panel">
+    <h2 class="panel-title">Policy Reference</h2>
+    <div class="panel-body">
+        <strong>@policy.PolicyNumber</strong> &mdash; @policy.VehicleYear @policy.Make @policy.Model &mdash; VIN @policy.Vin
+    </div>
+</div>
+<div class="panel">
+    <h2 class="panel-title">Loss and Damage Information</h2>
+    <div class="panel-body">
+        @using (Html.BeginForm("Review", "AutoClaims", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.PolicyNumber)
+            @Html.ValidationSummary(true)
+            <div class="form-row">
+                @Html.LabelFor(model => model.IncidentDate)
+                @Html.TextBoxFor(model => model.IncidentDate, "{0:yyyy-MM-dd}", new { type = "date" })
+            </div>
+            @Html.ValidationMessageFor(model => model.IncidentDate)
+            <div class="form-row">
+                @Html.LabelFor(model => model.IncidentLocation)
+                @Html.TextBoxFor(model => model.IncidentLocation)
+            </div>
+            @Html.ValidationMessageFor(model => model.IncidentLocation)
+            <div class="form-row">
+                @Html.LabelFor(model => model.IncidentDescription)
+                @Html.TextAreaFor(model => model.IncidentDescription)
+            </div>
+            @Html.ValidationMessageFor(model => model.IncidentDescription)
+            <div class="form-row">
+                @Html.LabelFor(model => model.DamageDescription)
+                @Html.TextAreaFor(model => model.DamageDescription)
+            </div>
+            @Html.ValidationMessageFor(model => model.DamageDescription)
+            <div class="form-row">
+                <label for="photos">Damage photographs</label>
+                <input id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple />
+            </div>
+            @Html.ValidationMessage("photos")
+            <p class="notice">Attach 1-5 JPEG or PNG files. Maximum 10 MB per file and 30 MB total.</p>
+            <div class="actions" style="margin-left: 175px;">
+                <button type="submit">Continue to Claim Review</button>
+                <a class="button secondary" href="@Url.Action("Policy")">Cancel</a>
+            </div>
+        }
+    </div>
+</div>

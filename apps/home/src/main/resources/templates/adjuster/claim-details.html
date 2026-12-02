@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Claim details</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header><span class="brand">Caldova Home Adjuster</span><a th:href="${caldovaPortalUrl}">Product Center</a></header>
+<main>
+  <p class="error" th:if="${workflowError}" th:text="${workflowError}"></p>
+  <p class="success" th:if="${workflowSuccess}" th:text="${workflowSuccess}"></p>
+  <section class="card">
+    <h1 th:text="${claim.claimNumber}"></h1>
+    <dl class="details">
+      <dt>Status</dt><dd th:text="${claim.claimStatus}"></dd>
+      <dt>Policy</dt><dd th:text="${claim.policyNumber}"></dd>
+      <dt>Policyholder</dt><dd th:text="${claim.customerName}"></dd>
+      <dt>Property</dt><dd th:text="${claim.propertyAddress}"></dd>
+      <dt>Incident date</dt><dd th:text="${claim.incidentDate}"></dd>
+      <dt>Location</dt><dd th:text="${claim.incidentLocation}"></dd>
+      <dt>Incident</dt><dd th:text="${claim.incidentDescription}"></dd>
+      <dt>Damaged areas</dt><dd th:text="${claim.damagedAreas}"></dd>
+      <dt>Damage</dt><dd th:text="${claim.damageDescription}"></dd>
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Photos</h2>
+    <div class="photos">
+      <figure th:each="photo : ${claim.photos}">
+        <img th:src="@{/adjuster/claims/{claim}/photos/{photo}(claim=${claim.claimNumber},photo=${photo.photoId})}"
+             th:alt="${photo.fileName}">
+        <figcaption th:text="${photo.fileName}"></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="card" th:if="${claim.claimStatus != 'Approved'}">
+    <h2>Adjuster decision</h2>
+    <form method="post" th:action="@{/adjuster/claims/{claim}/status(claim=${claim.claimNumber})}">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <input type="hidden" name="targetStatus"
+             th:value="${claim.claimStatus == 'Submitted' ? 'In Review' : 'Approved'}">
+      <label for="note">Review note</label>
+      <textarea id="note" name="note" maxlength="1000" required></textarea>
+      <div class="actions">
+        <button type="submit"
+                th:text="${claim.claimStatus == 'Submitted' ? 'Start review' : 'Approve claim'}"></button>
+      </div>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Claim history</h2>
+    <table>
+      <thead><tr><th>UTC</th><th>Event</th><th>Persona</th><th>Note</th></tr></thead>
+      <tbody>
+      <tr th:each="entry : ${claim.history}">
+        <td th:text="${entry.occurredAt}"></td>
+        <td th:text="${entry.eventType}"></td>
+        <td th:text="${entry.persona}"></td>
+        <td th:text="${entry.note != null ? entry.note : '-'}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+  <a class="button secondary" href="/adjuster/claims">Back to queue</a>
+</main>
+</body>
+</html>

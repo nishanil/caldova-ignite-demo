@@ -1,0 +1,17 @@
+@{
+    ViewBag.Title = "Auto Claim Submitted";
+}
+<h1 class="page-title">Auto Claim Submitted</h1>
+<div class="panel">
+    <h2 class="panel-title">Submission Confirmation</h2>
+    <div class="panel-body">
+        <p class="success">The Auto claim was accepted.</p>
+        <dl class="record">
+            <dt>Claim Number</dt><dd><strong>@ViewBag.ClaimNumber</strong></dd>
+            <dt>Claim Status</dt><dd>@ViewBag.ClaimStatus</dd>
+        </dl>
+        <div class="actions">
+            <a class="button secondary" href="@Url.Action("Index", "Portal")">Return to Product Center</a>
+        </div>
+    </div>
+</div>

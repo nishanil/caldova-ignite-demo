@@ -1,0 +1,40 @@
+@model Caldova.Auto.Models.AutoClaimDraft
+@{
+    ViewBag.Title = "Review Auto Claim";
+    var policy = (Caldova.Auto.Models.AutoPolicy)ViewBag.Policy;
+}
+<h1 class="page-title">Review Auto Claim Submission</h1>
+@if (TempData["SubmissionError"] != null)
+{
+    <p class="error">@TempData["SubmissionError"]</p>
+}
+<div class="panel">
+    <h2 class="panel-title">Claim Information</h2>
+    <div class="panel-body">
+        <dl class="record">
+            <dt>Policy Number</dt><dd>@Model.PolicyNumber</dd>
+            <dt>Vehicle</dt><dd>@policy.VehicleYear @policy.Make @policy.Model</dd>
+            <dt>Incident Date</dt><dd>@Model.IncidentDate.ToString("MM/dd/yyyy")</dd>
+            <dt>Incident Location</dt><dd>@Model.IncidentLocation</dd>
+            <dt>Loss Description</dt><dd>@Model.IncidentDescription</dd>
+            <dt>Vehicle Damage</dt><dd>@Model.DamageDescription</dd>
+            <dt>Attachments</dt>
+            <dd>
+                <ul>
+                    @foreach (var photo in Model.Photos)
+                    {
+                        <li>@photo.FileName</li>
+                    }
+                </ul>
+            </dd>
+        </dl>
+        <div class="actions">
+            @using (Html.BeginForm("Submit", "AutoClaims", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit">Submit Auto Claim</button>
+            }
+            <a class="button secondary" href="@Url.Action("New", new { policyNumber = Model.PolicyNumber })">Start Over</a>
+        </div>
+    </div>
+</div>

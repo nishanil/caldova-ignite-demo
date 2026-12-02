@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - New claim</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header><span class="brand">Caldova Home Claims</span><a th:href="${caldovaPortalUrl}">Product Center</a></header>
+<main>
+  <section class="card">
+    <h1>Report property damage</h1>
+    <p>Policy <strong th:text="${policy.policyNumber}"></strong> at <span th:text="${policy.address}"></span></p>
+    <form method="post" action="/customer/claims/review" enctype="multipart/form-data" th:object="${homeClaimForm}">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <input type="hidden" th:field="*{policyNumber}">
+      <div class="field">
+        <label for="incidentDate">Incident date</label>
+        <input id="incidentDate" type="date" th:field="*{incidentDate}">
+        <span class="error" th:errors="*{incidentDate}"></span>
+      </div>
+      <div class="field">
+        <label for="incidentLocation">Incident location</label>
+        <input id="incidentLocation" th:field="*{incidentLocation}">
+        <span class="error" th:errors="*{incidentLocation}"></span>
+      </div>
+      <div class="field">
+        <label for="incidentDescription">What happened?</label>
+        <textarea id="incidentDescription" th:field="*{incidentDescription}"></textarea>
+        <span class="error" th:errors="*{incidentDescription}"></span>
+      </div>
+      <fieldset class="field">
+        <legend>Damaged areas</legend>
+        <div class="checkboxes">
+          <label th:each="area : ${allowedAreas}">
+            <input type="checkbox" th:field="*{damagedAreas}" th:value="${area}">
+            <span th:text="${area}"></span>
+          </label>
+        </div>
+        <span class="error" th:errors="*{damagedAreas}"></span>
+      </fieldset>
+      <div class="field">
+        <label for="damageDescription">Describe the damage</label>
+        <textarea id="damageDescription" th:field="*{damageDescription}"></textarea>
+        <span class="error" th:errors="*{damageDescription}"></span>
+      </div>
+      <div class="field">
+        <label for="photos">Damage photos</label>
+        <input id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple>
+        <p>Upload 1-5 JPEG or PNG photos. Each photo can be up to 10 MB.</p>
+        <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+      </div>
+      <div class="actions">
+        <button type="submit">Review claim</button>
+        <a class="button secondary" href="/customer/policies">Cancel</a>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

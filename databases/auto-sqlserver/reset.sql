@@ -1,0 +1,16 @@
+SET XACT_ABORT ON;
+GO
+
+BEGIN TRANSACTION;
+
+DELETE FROM dbo.ClaimAudit;
+DELETE FROM dbo.AutoClaimPhotos;
+DELETE FROM dbo.AutoClaims;
+
+ALTER SEQUENCE dbo.AutoClaimNumberSequence RESTART WITH 1;
+DBCC CHECKIDENT ('dbo.ClaimAudit', RESEED, 0);
+DBCC CHECKIDENT ('dbo.AutoClaimPhotos', RESEED, 0);
+DBCC CHECKIDENT ('dbo.AutoClaims', RESEED, 0);
+
+COMMIT TRANSACTION;
+GO

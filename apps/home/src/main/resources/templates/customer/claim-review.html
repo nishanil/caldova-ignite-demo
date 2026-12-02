@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Review claim</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header><span class="brand">Caldova Home Claims</span><a th:href="${caldovaPortalUrl}">Product Center</a></header>
+<main>
+  <section class="card">
+    <h1>Review your claim</h1>
+    <p class="error" th:if="${submissionError}" th:text="${submissionError}"></p>
+    <dl class="details">
+      <dt>Policy</dt><dd th:text="${draft.policyNumber}"></dd>
+      <dt>Property</dt><dd th:text="${policy.address}"></dd>
+      <dt>Incident date</dt><dd th:text="${draft.incidentDate}"></dd>
+      <dt>Location</dt><dd th:text="${draft.incidentLocation}"></dd>
+      <dt>Incident</dt><dd th:text="${draft.incidentDescription}"></dd>
+      <dt>Damaged areas</dt><dd th:text="${#strings.listJoin(draft.damagedAreas, ', ')}"></dd>
+      <dt>Damage</dt><dd th:text="${draft.damageDescription}"></dd>
+      <dt>Photos</dt>
+      <dd>
+        <ul>
+          <li th:each="photo : ${draft.photos}" th:text="${photo.fileName}"></li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="actions">
+      <form method="post" action="/customer/claims/submit">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <button type="submit">Submit claim</button>
+      </form>
+      <a class="button secondary" th:href="@{/customer/claims/new(policyNumber=${draft.policyNumber})}">Start over</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

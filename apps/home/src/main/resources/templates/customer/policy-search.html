@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caldova Home - Find policy</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header>
+  <span class="brand">Caldova Home Claims</span>
+  <div class="header-actions">
+    <a th:href="${caldovaPortalUrl}">Product Center</a>
+    <form method="post" action="/logout">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <button class="secondary" type="submit">Sign out</button>
+    </form>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h1>My claims</h1>
+    <p th:if="${#lists.isEmpty(myClaims)}">No Home claims have been submitted.</p>
+    <table th:unless="${#lists.isEmpty(myClaims)}">
+      <thead><tr><th>Claim number</th><th>Incident date</th><th>Status</th></tr></thead>
+      <tbody>
+      <tr th:each="claim : ${myClaims}">
+        <td th:text="${claim.claimNumber}"></td>
+        <td th:text="${claim.incidentDate}"></td>
+        <td><span class="status-badge" th:text="${claim.claimStatus}"></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h1>Find your home policy</h1>
+    <p>Enter the policy number associated with the damaged property.</p>
+    <p class="error" th:if="${submissionError}" th:text="${submissionError}"></p>
+    <p class="error" th:if="${notFound}">We could not find that policy for this customer.</p>
+    <form method="post" action="/customer/policies" th:object="${policySearchForm}">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <div class="field">
+        <label for="policyNumber">Policy number</label>
+        <input id="policyNumber" th:field="*{policyNumber}" autocomplete="off">
+        <span class="error" th:errors="*{policyNumber}"></span>
+      </div>
+      <button type="submit">Find policy</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

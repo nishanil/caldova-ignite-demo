@@ -1,0 +1,74 @@
+@using Caldova.Auto.Security
+@{
+    var persona = Session[SessionKeys.Persona] as Persona?;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Caldova Auto Services</title>
+    <link href="@Url.Content("~/Content/auto-legacy.css")" rel="stylesheet" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="corporate-header">
+            <div>
+                <div class="wordmark">CALDOVA</div>
+                <div class="division">AUTO POLICY &amp; CLAIM SERVICES</div>
+            </div>
+            @if (persona.HasValue)
+            {
+                <div class="operator">
+                    Signed in: <strong>@persona.Value</strong>
+                    @using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "inline-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="link-button">Sign out</button>
+                    }
+                </div>
+            }
+        </header>
+        <nav class="top-navigation">
+            <a href="@Url.Action("Index", "Portal")">Product Center</a>
+            @if (persona == Persona.Customer)
+            {
+                <a href="@Url.Action("Policy", "AutoClaims")">Find Auto Policy</a>
+            }
+            @if (persona == Persona.Adjuster)
+            {
+                <a href="@Url.Action("Index", "Adjuster")">Auto Claim Queue</a>
+            }
+        </nav>
+        <div class="workspace">
+            <aside class="task-rail">
+                <h2>Quick Tasks</h2>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Portal")">Choose product</a></li>
+                    @if (persona == Persona.Customer)
+                    {
+                        <li><a href="@Url.Action("Policy", "AutoClaims")">Report auto damage</a></li>
+                        <li><a href="@Url.Action("Home", "Portal")">Go to Home claims</a></li>
+                    }
+                    @if (persona == Persona.Adjuster)
+                    {
+                        <li><a href="@Url.Action("Index", "Adjuster")">Review auto claims</a></li>
+                        <li><a href="@Url.Action("Home", "Portal")">Open Home queue</a></li>
+                    }
+                </ul>
+                <div class="legacy-help">
+                    <strong>Claims Support</strong>
+                    <span>Extension 4812</span>
+                    <span>Mon-Fri, 8:00-17:00</span>
+                </div>
+            </aside>
+            <main class="content-pane">
+                @RenderBody()
+            </main>
+        </div>
+        <footer>
+            Caldova Insurance Company &bull; Auto Operations &bull; System build 2017.4
+        </footer>
+    </div>
+</body>
+</html>

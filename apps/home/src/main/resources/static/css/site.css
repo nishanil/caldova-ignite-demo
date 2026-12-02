@@ -1,0 +1,207 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172033;
+  background: #f4f6f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f9;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  color: #fff;
+  background: #183153;
+}
+
+header a {
+  color: #fff;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.header-actions form {
+  margin: 0;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+main {
+  width: min(960px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+.card {
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+  border: 1px solid #d9e0ea;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(23 32 51 / 8%);
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+label,
+legend {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #9eacbd;
+  border-radius: 4px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.checkboxes label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1.25rem 0.5rem 0;
+  font-weight: 400;
+}
+
+.checkboxes input {
+  width: auto;
+  margin-right: 0.4rem;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  color: #fff;
+  background: #1769aa;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.button.secondary,
+button.secondary {
+  color: #172033;
+  background: #e7ebf1;
+}
+
+.error {
+  color: #a32121;
+}
+
+.success {
+  color: #17663a;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 0.65rem 1rem;
+}
+
+.details dt {
+  font-weight: 700;
+}
+
+.details dd {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  border-bottom: 2px solid #1769aa;
+}
+
+.status-tabs a {
+  padding: 0.65rem 1rem;
+  color: #172033;
+  background: #e7ebf1;
+  border-radius: 4px 4px 0 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.status-tabs a.active {
+  color: #fff;
+  background: #1769aa;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  color: #123;
+  background: #dceaf6;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #d9e0ea;
+  text-align: left;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.photos img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border: 1px solid #d9e0ea;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.actions form {
+  margin: 0;
+}

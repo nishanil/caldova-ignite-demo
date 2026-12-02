@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: caldova-home
+  datasource:
+    url: ${HOME_DB_URL:jdbc:oracle:thin:@//localhost:1521/XEPDB1}
+    username: ${HOME_DB_USERNAME:CALDOVA_HOME}
+    password: ${HOME_DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 35MB
+  thymeleaf:
+    cache: false
+
+server:
+  port: ${HOME_PORT:8081}
+  servlet:
+    session:
+      cookie:
+        name: CALDOVA_HOME_SESSION
+        http-only: true
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+caldova:
+  portal-base-url: ${CALDOVA_PORTAL_BASE_URL:http://localhost:8080}
+  handoff:
+    secret: ${CALDOVA_HANDOFF_SECRET}
+  photos:
+    root: ${HOME_PHOTO_ROOT:./.local/home-photos}

@@ -1,0 +1,13 @@
+{
+  // Documentation only: JSON comments are NOT supported by repos.json.
+  // Run scripts\New-AssessmentManifest.ps1 after cloning or moving the repo.
+  // It resolves every path against the clone root, not the current shell directory.
+  // Pass the generated .local\repos.json (strict JSON) to modernize assess --source.
+  "repos": [
+    {
+      "name": "Caldova-Auto",
+      // Replace with the absolute path to this clone's apps\auto, not a Git URL.
+      "path": "<absolute-clone-directory>\\apps\\auto"
+    }
+  ]
+}

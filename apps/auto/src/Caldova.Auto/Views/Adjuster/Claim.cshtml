@@ -1,0 +1,86 @@
+@model Caldova.Auto.Models.AutoClaimDetails
+@{
+    ViewBag.Title = "Auto Claim Detail";
+}
+<h1 class="page-title">Auto Claim Detail: @Model.ClaimNumber</h1>
+@if (TempData["WorkflowError"] != null)
+{
+    <p class="error">@TempData["WorkflowError"]</p>
+}
+@if (TempData["WorkflowSuccess"] != null)
+{
+    <p class="success">@TempData["WorkflowSuccess"]</p>
+}
+<div class="panel">
+    <h2 class="panel-title">Claim Record</h2>
+    <div class="panel-body">
+        <dl class="record">
+            <dt>Status</dt><dd>@Model.ClaimStatus</dd>
+            <dt>Policy</dt><dd>@Model.PolicyNumber</dd>
+            <dt>Named Insured</dt><dd>@Model.CustomerName</dd>
+            <dt>Vehicle</dt><dd>@Model.VehicleDescription</dd>
+            <dt>VIN</dt><dd>@Model.Vin</dd>
+            <dt>Incident Date</dt><dd>@Model.IncidentDate.ToString("MM/dd/yyyy")</dd>
+            <dt>Incident Location</dt><dd>@Model.IncidentLocation</dd>
+            <dt>Loss Description</dt><dd>@Model.IncidentDescription</dd>
+            <dt>Vehicle Damage</dt><dd>@Model.DamageDescription</dd>
+        </dl>
+    </div>
+</div>
+<div class="panel">
+    <h2 class="panel-title">Damage Photographs</h2>
+    <div class="panel-body">
+        <div class="photo-grid">
+            @foreach (var photo in Model.Photos)
+            {
+                <figure>
+                    <img src="@Url.Action("Photo", new { claimNumber = Model.ClaimNumber, photoId = photo.PhotoId })" alt="@photo.FileName" />
+                    <figcaption>@photo.FileName</figcaption>
+                </figure>
+            }
+        </div>
+    </div>
+</div>
+@if (Model.ClaimStatus != "Approved")
+{
+    var targetStatus = Model.ClaimStatus == "Submitted" ? "In Review" : "Approved";
+    var buttonText = Model.ClaimStatus == "Submitted" ? "Start Review" : "Approve Claim";
+    <div class="panel">
+        <h2 class="panel-title">Adjuster Decision</h2>
+        <div class="panel-body">
+            @using (Html.BeginForm("Transition", "Adjuster", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.ClaimNumber" />
+                <input type="hidden" name="targetStatus" value="@targetStatus" />
+                <div class="form-row">
+                    <label for="note">Review note</label>
+                    <textarea id="note" name="note" maxlength="1000" required></textarea>
+                </div>
+                <div class="actions" style="margin-left: 175px;">
+                    <button type="submit">@buttonText</button>
+                </div>
+            }
+        </div>
+    </div>
+}
+<div class="panel">
+    <h2 class="panel-title">Claim History</h2>
+    <div class="panel-body">
+        <table class="data-grid">
+            <thead><tr><th>UTC</th><th>Event</th><th>Persona</th><th>Note</th></tr></thead>
+            <tbody>
+            @foreach (var entry in Model.History)
+            {
+                <tr>
+                    <td>@entry.OccurredAtUtc.ToString("MM/dd/yyyy HH:mm:ss")</td>
+                    <td>@entry.EventType</td>
+                    <td>@entry.Persona</td>
+                    <td>@(entry.Note ?? "-")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+<a class="button secondary" href="@Url.Action("Index")">Return to Queue</a>

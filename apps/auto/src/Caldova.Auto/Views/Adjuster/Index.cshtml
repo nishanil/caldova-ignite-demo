@@ -1,0 +1,45 @@
+@model IList<Caldova.Auto.Models.AutoClaimSummary>
+@{
+    ViewBag.Title = "Auto Claim Queue";
+}
+<h1 class="page-title">Auto Physical Damage Claim Queue</h1>
+<nav class="status-tabs" aria-label="Claim status">
+    <a class="@(ViewBag.SelectedStatus == "Submitted" ? "active" : "")" href="@Url.Action("Index", new { status = "Submitted" })">Submitted (@ViewBag.SubmittedCount)</a>
+    <a class="@(ViewBag.SelectedStatus == "In Review" ? "active" : "")" href="@Url.Action("Index", new { status = "In Review" })">In Review (@ViewBag.InReviewCount)</a>
+    <a class="@(ViewBag.SelectedStatus == "Approved" ? "active" : "")" href="@Url.Action("Index", new { status = "Approved" })">Approved (@ViewBag.ApprovedCount)</a>
+</nav>
+<div class="panel">
+    <h2 class="panel-title">@ViewBag.SelectedStatus Claims</h2>
+    <div class="panel-body">
+        @if (Model.Count == 0)
+        {
+            <p>No @ViewBag.SelectedStatus.ToLowerInvariant() Auto claims are available.</p>
+        }
+        else
+        {
+            <table class="data-grid">
+                <thead>
+                    <tr>
+                        <th>Claim Number</th>
+                        <th>Policy</th>
+                        <th>Incident Date</th>
+                        <th>Status</th>
+                        <th>Received UTC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var claim in Model)
+                    {
+                        <tr>
+                            <td><a href="@Url.Action("Claim", new { id = claim.ClaimNumber })">@claim.ClaimNumber</a></td>
+                            <td>@claim.PolicyNumber</td>
+                            <td>@claim.IncidentDate.ToString("MM/dd/yyyy")</td>
+                            <td><span class="status-badge">@claim.ClaimStatus</span></td>
+                            <td>@claim.SubmittedAtUtc.ToString("MM/dd/yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

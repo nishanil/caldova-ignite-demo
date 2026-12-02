@@ -8,8 +8,9 @@ review `modernize assess --help`. Do not run a paid batch just to test setup.
 modernize assess --source .\.local\repos.json --output-path .\reports\portfolio --delegate local --no-tty --prompt "Assess modernization readiness."
 ```
 
-`repos.json` is strict JSON. Comments belong in `repos.example.jsonc`.
-The generator resolves all thirteen `apps` paths to absolute paths under
+`repos.template.json` is generator input, not a CLI-ready manifest. The CLI
+requires absolute repository paths and strict JSON; comments belong in
+`repos.example.jsonc`. The generator resolves all thirteen `apps` paths to absolute paths under
 **your** clone and writes output to an ignored local report directory. Regenerate
 after moving the clone. There are no hard-coded presenter paths.
 

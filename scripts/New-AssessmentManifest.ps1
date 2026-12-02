@@ -2,7 +2,7 @@
 param()
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$manifest = Get-Content -LiteralPath (Join-Path $root 'repos.json') -Raw | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $root 'repos.template.json') -Raw | ConvertFrom-Json
 foreach ($repo in $manifest.repos) {
     $repo.path = (Resolve-Path -LiteralPath (Join-Path $root $repo.path)).Path
 }

@@ -1,5 +1,6 @@
 {
-  // Documentation only: JSON comments are NOT supported by repos.json.
+  // Documentation only: CLI manifests must be strict JSON with absolute repo paths.
+  // repos.template.json is generator input; do NOT pass it directly to the CLI.
   // Run scripts\New-AssessmentManifest.ps1 after cloning or moving the repo.
   // It resolves every path against the clone root, not the current shell directory.
   // Pass the generated .local\repos.json (strict JSON) to modernize assess --source.

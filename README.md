@@ -70,7 +70,8 @@ Use the [short scenario guide](demos/README.md):
 3. [Convert Oracle DDL and execute PostgreSQL coverage](demos/pgsql/README.md).
 4. [Create/load rulebooks, plan, then execute](demos/rulebooks/README.md) in a disposable copy.
 
-`repos.json` is valid JSON with portable relative paths. For assessment, run
+`repos.template.json` is generator input with portable relative paths, not a
+CLI-ready manifest: the CLI requires absolute repository paths. For assessment, run
 `.\scripts\New-AssessmentManifest.ps1` to generate ignored `.local\repos.json`
 with **absolute paths derived from your clone**. Comments and path guidance are
 in `repos.example.jsonc`; never pass JSONC to the CLI.

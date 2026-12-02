@@ -23,6 +23,7 @@ The demo uses the public
 | Containers | Docker Desktop with WSL2/Linux engine and Compose v2; virtualization enabled; allow at least 8 GB Docker memory, 4 CPUs and 20 GB free disk (more on first build) |
 | Database tooling | `sqlcmd`, Oracle SQL*Plus and `psql` run **inside the supplied containers**; no host DB tools required |
 | Build-only apps | .NET SDK for SDK-style net471 samples; JDK 17+ and Maven 3.9+ for supplemental Java tests (Java 8 target retained); Asset Manager net451 reference assemblies restore from NuGet |
+| Oracle-to-PostgreSQL app migration | Node.js 22+ on PATH, JDK 17+, Maven 3.9+ and Docker for real JDBC validation; use a disposable committed branch |
 
 Install Modernize from its [official documentation](https://aka.ms/ghcp-modernization-agent);
 verify `modernize --help` and `modernize assess --help` before presenting.
@@ -74,7 +75,7 @@ Use the [short scenario guide](demos/README.md):
 
 1. [Assess all thirteen apps](demos/assessment/README.md).
 2. [Assess databases](demos/databases/README.md), including a local Asset Manager catalog.
-3. [Convert Oracle DDL and execute PostgreSQL coverage](demos/pgsql/README.md).
+3. [Assess and convert Home's Oracle application code to PostgreSQL](demos/pgsql/README.md), then validate real JDBC paths in disposable containers.
 4. [Create/load rulebooks, plan, then execute](demos/rulebooks/README.md) in a disposable copy.
 
 `repos.template.json` is generator input with portable relative paths, not a

@@ -47,17 +47,20 @@ is incomplete, not that the database passed.
 
 ## Oracle application and conversion prerequisites
 
-Oracle XE must be healthy on `localhost:11522/XEPDB1`; generated auth stays in
-`.local\environment.json`. SQL*Plus inside the Oracle container runs source
-schema/routine validation during initialization. Application assessment:
+Use the [Oracle-to-PostgreSQL application workflow](../pgsql/README.md):
+enable **Full analysis** with `--assess-config` and the supplied
+`analysisCoverage: full` YAML, review **Oracle to PostgreSQL App Readiness**,
+then create/review/execute an offline Java conversion plan. A prompt alone
+does not enable the additional assessment. This source-based assessment
+does not require a live Oracle server or database credentials.
 
-```powershell
-modernize assess --source .\apps\home --output-path .\reports\home --delegate local --no-tty --prompt "Assess the Oracle dependencies and PostgreSQL migration blockers."
-```
-
-Do not claim this is the SQL Server native assessment or that PostgreSQL DDL
-means the Java application has migrated. For a live Oracle assessment/export,
+For the separate legacy runtime, Oracle XE runs on `localhost:11522/XEPDB1`;
+generated auth stays in `.local\environment.json`. SQL*Plus validates source
+schema/routines during initialization. This is neither SQL Server's native
+assessment nor proof that Home's Java code supports PostgreSQL.
+For a live Oracle assessment/export,
 use a supported Oracle account and official tools locally, review scope and
 permissions, and keep auth/exports ignored. Do not invent a SQL auth JSON schema
 for Oracle or pass SQL Server's config to it.
-See [PostgreSQL DDL, row migration and coverage](../pgsql/README.md).
+Prepared PostgreSQL DDL coverage and actual row migration are separate from
+application-code conversion; the linked guide distinguishes all three.

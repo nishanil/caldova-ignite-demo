@@ -1,13 +1,13 @@
 # Small prompts, clear outcomes
 
-Run the [legacy app](../docs/how-to-run.md) before discussing modernization.
+Optionally show the [legacy app](../docs/how-to-run.md) before modernization.
 Use only synthetic data. This demo repository and the shared rulebook are public.
 
 | Demo | Say/show | Prompt |
 |---|---|---|
 | [Portfolio assessment](assessment/README.md) | Thirteen apps, one prioritized estate | `Assess modernization readiness.` |
 | [Database assessment](databases/README.md) | Source-matched catalog readiness, not guessed sizing | `Assess this application's SQL migration readiness using its scoped local config.` |
-| [Oracle to PostgreSQL](pgsql/README.md) | DDL, fixture, procedure contracts | `Convert this Oracle schema and package to PostgreSQL 16 with executable parity tests.` |
+| [Oracle to PostgreSQL](pgsql/README.md) | Full analysis -> Java app conversion -> real JDBC validation | `Migrate Home from Oracle to PostgreSQL; validate real JDBC paths locally.` |
 | [Rulebooks and plan](rulebooks/README.md) | Source standards -> central rulebook -> compliant plan | `Plan Asset Manager for App Service Managed Instance and SQL Hyperscale under the central rulebook.` |
 
 Assessment and plan creation can incur AI/tool costs. Execution changes code and

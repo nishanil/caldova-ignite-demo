@@ -1,0 +1,4 @@
+{
+  "postgres-ddl-folder": "database\\postgres",
+  "options": ["tests"]
+}

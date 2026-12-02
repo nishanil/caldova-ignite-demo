@@ -49,8 +49,9 @@ Run Auto journey after Home journey: it verifies both persona logins, actual
 Auto-to-Home signed handoffs, Auto submission/photo retrieval and approval.
 Database initialization executes Auto and Oracle `validate.sql` and
 `test-submit-claim.sql`, then resets synthetic claims.
-The [PostgreSQL guide](../demos/pgsql/README.md) explains procedure coverage and
-why fixture seeding is not actual Oracle row migration.
+The [PostgreSQL guide](../demos/pgsql/README.md) separates this optional DDL
+contract coverage from Modernize CLI application-code migration and actual
+Oracle row migration. DDL tests do not exercise Home's Java JDBC paths.
 
 For the existing Java repository integration test against the same disposable
 Oracle fixture (adds a synthetic claim), run before resetting or shutting down:
@@ -136,6 +137,20 @@ does not rotate existing SQL Server/Oracle volume credentials. For Oracle handof
 errors, use Auto's link, check system time and ensure both apps inherited the
 same generated secret. Direct Home customer/adjuster URLs without a session are
 expected to deny access. Run only one clone's dedicated demo at a time.
+
+## Oracle-to-PostgreSQL modernization
+
+The launcher and journeys above deliberately keep Home Oracle-backed. Follow
+the [application migration guide](../demos/pgsql/README.md) in a separate,
+committed disposable clone, with Node.js 22+, JDK/Maven and Docker. It enables
+Full analysis, configures optional schema-only target DDL and tests, then
+creates/reviews/executes the offline Java conversion plan. Conversion validation
+must exercise real application JDBC paths in task-owned PostgreSQL containers.
+The legacy launcher is not a converted PostgreSQL app launcher.
+
+The assessment/configuration preparation and CLI flags have been checked locally;
+paid assessment, plan creation and application conversion remain **pending
+validation**. No converted Home source or PostgreSQL deployment is shipped here.
 
 ## Other applications
 

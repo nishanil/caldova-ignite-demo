@@ -20,10 +20,9 @@ portable documentation/manifest generation; isolated loopback runtime; omitted
 Asset Manager cloud-deployment project, publish profiles and their project/solution references; Linux-compatible
 `psql` include paths. The original framework targets and business logic remain.
 
-**License blocker:** GitHub metadata for all four linked upstream repositories
+**Licensing status:** GitHub metadata for all four linked upstream repositories
 reports no repository license; pinned Caldova trees contain no top-level LICENSE,
-COPYING or NOTICE. No replacement license is asserted. Keep this consolidation
-private pending owner review and permission for redistribution. Do not interpret
+COPYING or NOTICE. No replacement license is asserted. Do not interpret
 public visibility of an upstream repository as a license. Obtain any missing
 rights, including rights for inherited sample images, before public release.
 Preserve embedded third-party notices in vendored JavaScript, CSS, fonts and other

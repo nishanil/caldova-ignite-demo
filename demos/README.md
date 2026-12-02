@@ -1,8 +1,7 @@
 # Small prompts, clear outcomes
 
 Run the [legacy app](../docs/how-to-run.md) before discussing modernization.
-Use only synthetic data. The shared rulebook is public; presenters still need
-read access to this demo repository.
+Use only synthetic data. This demo repository and the shared rulebook are public.
 
 | Demo | Say/show | Prompt |
 |---|---|---|

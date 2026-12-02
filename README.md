@@ -54,6 +54,13 @@ file into chat, recordings, issues or commits. The setup restricts `.local` to
 the current Windows user. It holds plaintext local credentials, not a vault.
 Do not regenerate passwords while keeping initialized database volumes.
 
+After signing in as `customer`, select a product and search for its seeded policy:
+
+| Product | Policy number |
+|---|---|
+| Auto | `CA-10004567` |
+| Home (enter through Auto's signed handoff) | `CH-20007842` |
+
 Auto: `http://localhost:18090`; Home: `http://localhost:18091` (enter through
 Auto's signed handoff). SQL: `127.0.0.1,11434`; Oracle: `localhost:11522/XEPDB1`.
 Ports must be free. Dedicated `caldova-ignite-*` containers/volumes do not reuse

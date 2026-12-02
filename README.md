@@ -5,12 +5,11 @@ repeatable GitHub Copilot modernization demos. All application source is bundled
 no additional application clones are needed. No modernized application code,
 generated assessment reports, real customer data, or credentials are included.
 
-Watch [Nish's Ignite talk](https://www.youtube.com/watch?v=I4RmpEAA_bE).
+Watch [Accelerating Java .NET and database modernization with agents | BRK410](https://www.youtube.com/watch?v=I4RmpEAA_bE).
 Original samples by PC (puicchan):
 [Auto](https://github.com/puicchan/Caldova-Auto),
 [Home](https://github.com/puicchan/Caldova-Home), and
 [orchestration](https://github.com/puicchan/CaldovaInsurance).
-See [provenance and licensing](docs/provenance.md) before redistribution.
 
 **Private pending review.** This repository and the
 [central rulebooks](https://github.com/nishanil/caldova-modernize-rulebook)
